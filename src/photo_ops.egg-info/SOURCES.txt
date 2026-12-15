@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+src/photo_ops/__init__.py
+src/photo_ops/config.py
+src/photo_ops.egg-info/PKG-INFO
+src/photo_ops.egg-info/SOURCES.txt
+src/photo_ops.egg-info/dependency_links.txt
+src/photo_ops.egg-info/entry_points.txt
+src/photo_ops.egg-info/requires.txt
+src/photo_ops.egg-info/top_level.txt

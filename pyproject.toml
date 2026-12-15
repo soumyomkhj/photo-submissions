@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photo-ops"
+version = "0.1.0"
+description = "Photography competitions, salons, awards, exhibitions, archive indexer, and automated photo selection."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.3",
+    "lxml>=5.2.0",
+    "playwright>=1.45.0",
+    "pillow>=10.3.0",
+    "piexif>=1.1.3",
+    "imagehash>=4.3.1",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "typer>=0.12.3",
+    "rich>=13.7.1",
+    "python-dotenv>=1.0.1",
+    "google-genai>=1.0.0",
+    "pytest>=8.2.0",
+]
+
+[project.optional-dependencies]
+local-vision = [
+    "transformers>=4.40.0",
+    "torch>=2.2.0",
+]
+
+[project.scripts]
+photo-ops = "photo_ops.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

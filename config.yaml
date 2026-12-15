@@ -1,0 +1,50 @@
+# photo-ops configuration
+database_path: "data/photo_ops.db"
+cache_dir: "data/cache"
+catalog_dir: "catalog"
+submissions_dir: "submissions"
+
+archive:
+  dirs:
+    - "archive"
+  extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".tif"
+    - ".tiff"
+  min_long_edge_px: 600
+
+scraping:
+  timeout_seconds: 25
+  max_retries: 2
+  use_playwright_fallback: true
+  sources:
+    gpu_salons: true
+    psa_exhibitions: true
+    lenscratch: true
+    call_for_entries: true
+    photo2359: true
+    artdeadline: true
+    fotoclub_md: true
+    winphoto: true
+    opencalls_ai: true
+    shuttercalls: true
+    for_photographers_only: true
+    organizer_watches: true
+    photocontest_deadlines: true
+    photocontest_guru: true
+    photocontest_live: true
+    all_about_photo: true
+    phmuseum: true
+    picter: true
+    salon_fip: true
+    salon_fiap_psa: true
+    direct_awards: true
+
+selection:
+  max_candidates_per_category: 5
+  prefer_vision_llm: false
+  gemini_model: "gemini-2.5-flash"
+  freellmapi_model: "auto"
+  avoid_circuit_reentry: false

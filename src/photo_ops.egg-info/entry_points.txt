@@ -1,0 +1,2 @@
+[console_scripts]
+photo-ops = photo_ops.cli:app

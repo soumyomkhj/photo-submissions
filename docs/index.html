@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Ops — Competitions, Salons & Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FDFCF9;
+      --surface-alt: #EFECE4;
+      --ink: #161513;
+      --ink-muted: #635F57;
+      --border: #DFDBD0;
+      --accent: #C84B24;
+      --accent-soft: #F9EAE4;
+      --ok: #236B48;
+      --ok-soft: #E5F3EC;
+      --mono: "JetBrains Mono", monospace;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      caret-color: transparent;
+    }
+    input, textarea, select, pre {
+      user-select: text;
+      caret-color: auto;
+    }
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 32px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      flex: 1 1 320px;
+    }
+    .brand h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 38px;
+      line-height: 1;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .kpis {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .kpi {
+      border-left: 1px solid var(--border);
+      padding-left: 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    nav.tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .tab-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn.active .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    input[type="search"], select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 11px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    input[type="search"] { width: 260px; }
+    label.toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: background 100ms ease;
+    }
+    tbody tr:hover { background: #F5F2EA; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .mono { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge.free { background: var(--ok-soft); color: var(--ok); border-color: #B7DFC9; }
+    .badge.salon { background: var(--accent-soft); color: var(--accent); border-color: #ECC5B8; }
+    .ev-title { font-weight: 600; color: var(--ink); }
+    .ev-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 150ms ease;
+    }
+    .photo-card:hover { transform: translateY(-2px); }
+    .photo-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-alt);
+    }
+    .photo-meta {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 21, 19, 0.35);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(740px, 100vw);
+      background: var(--surface);
+      height: 100%;
+      overflow-y: auto;
+      padding: 28px;
+      border-left: 1px solid var(--border);
+    }
+    .drawer h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 30px;
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+    .drawer-close {
+      float: right;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .cand-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .cand-row img {
+      width: 210px;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+      cursor: zoom-in;
+      transition: transform 150ms ease;
+    }
+    .cand-row img:hover { transform: scale(1.02); }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 15, 13, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 32px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .cta-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .job-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .archive-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .folder-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .folder-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .folder-item:hover { background: var(--surface-alt); }
+    .folder-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .folder-item.drag-over { outline: 2px dashed var(--accent); background: var(--accent-soft); }
+    .photo-card.disabled-card { opacity: 0.55; }
+    .photo-card.selected-card { outline: 2px solid var(--accent); }
+    .match-options {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .match-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .prof-picker {
+      position: relative;
+      display: inline-block;
+    }
+    .prof-picker-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .prof-picker-btn:hover { background: var(--surface-alt); }
+    .prof-picker-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 230px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+      padding: 8px;
+      z-index: 60;
+    }
+    .prof-picker-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .prof-picker-list label {
+      padding: 3px 4px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .prof-picker-list label:hover { background: var(--surface-alt); }
+    .bulk-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .mini-btn:hover { background: var(--surface-alt); color: var(--ink); }
+    .mini-btn:active { transform: scale(0.9); transition-duration: 65ms; }
+    .mini-btn.danger:hover { color: #b91c1c; border-color: #fca5a5; }
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 75ms ease;
+    }
+    .icon-btn svg, .btn-ico svg { width: 14px; height: 14px; display: block; pointer-events: none; }
+    .btn-ico { display: inline-flex; align-items: center; gap: 6px; }
+    .btn-ico svg { transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .btn-ico:hover svg { transform: translateY(-1px) scale(1.08); }
+    .btn-ico:active svg { transform: scale(0.86); transition-duration: 65ms; }
+    .btn-tertiary {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, transform 75ms ease;
+    }
+    .btn-tertiary:hover { background: var(--surface-alt); color: var(--ink); }
+    .btn-tertiary:active { transform: scale(0.95); }
+    .icon-btn:hover { background: var(--surface-alt); color: var(--ink); border-color: #cbd5e1; }
+    .icon-btn:active { transform: scale(0.88); }
+    .icon-close svg { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .icon-close:hover svg { transform: rotate(90deg); }
+    .icon-close:active svg { transform: rotate(90deg) scale(0.68); transition-duration: 70ms; }
+    .icon-trash .trash-lid { transform-origin: 5px 6px; transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .icon-trash:hover { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
+    .icon-trash:hover .trash-lid { transform: translateY(-1.8px) rotate(-18deg); }
+    .icon-trash:active .trash-lid { transform: translateY(0.6px) rotate(0deg); transition-duration: 60ms; }
+    .icon-trash:active svg { transform: scale(0.86); transition: transform 65ms ease-in; }
+    .icon-edit svg { transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .icon-edit:hover svg { transform: rotate(-14deg) translateY(-1px); }
+    .icon-edit:active svg { transform: scale(0.84); transition-duration: 65ms; }
+    .icon-pop svg { transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .icon-pop:hover svg { transform: scale(1.16); }
+    .icon-pop:active svg { transform: scale(0.84); transition-duration: 65ms; }
+    tr.archive-toggle-row {
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+    tr.archive-toggle-row:hover { background: #ebe9e2; }
+    tr.archive-toggle-row td {
+      padding: 9px 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    tr.archived-event-row { opacity: 0.72; }
+    .row-actions {
+      display: inline-flex;
+      gap: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 120ms ease;
+    }
+    tbody tr:hover .row-actions,
+    tbody tr:focus-within .row-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .chev {
+      display: inline-block;
+      transition: transform 160ms ease;
+      margin-right: 6px;
+    }
+    .chev.open { transform: rotate(90deg); }
+    .tag-row {
+      padding: 0 12px 10px;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tag-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ink-muted);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <h1>Photo Ops Archive &amp; Calls</h1>
+        <p>Photography competitions, FIAP/PSA/FIP salons, awards, exhibitions, and matched archive candidates.</p>
+      </div>
+      <div class="header-right">
+        <div class="cta-bar">
+          <span class="job-status" id="job-status" style="order:0;">Ready</span>
+          <button class="btn-tertiary btn-ico" id="btn-job-info" title="View live task progress & logs" aria-label="View live task progress" onclick="toggleJobLog(true)" style="order:1;padding:6px 8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+          <button class="btn-primary btn-ico" id="btn-scrape" onclick="runAction('scrape')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>Scrape All</button>
+          <button class="btn-secondary btn-ico" id="btn-discover" onclick="runAction('discover')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Discover Sites</button>
+          <button class="btn-secondary btn-ico" id="btn-index" onclick="runAction('index')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Index Archive</button>
+          <button class="btn-secondary btn-ico" id="btn-match" onclick="runMatch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>Match Photos</button>
+        </div>
+        <div class="match-options" id="match-options">
+          <div class="prof-picker" id="prof-picker">
+            <button type="button" class="prof-picker-btn" id="prof-picker-btn" onclick="toggleProfilePicker(event)">
+              <span id="prof-picker-label">Profiles: All</span>
+              <span style="font-size:10px;color:var(--ink-muted);">&#9662;</span>
+            </button>
+            <div class="prof-picker-menu hidden" id="prof-picker-menu" onclick="event.stopPropagation()">
+              <input type="search" id="prof-picker-search" placeholder="Filter profiles..." oninput="filterProfilePicker()" style="width:100%;box-sizing:border-box;font-size:12px;padding:4px 7px;margin-bottom:6px;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;padding:0 2px;">
+                <a href="#" onclick="setAllMatchProfiles(true);return false;">Select all</a>
+                <a href="#" onclick="setAllMatchProfiles(false);return false;">Clear</a>
+              </div>
+              <div class="prof-picker-list" id="match-profile-checks"></div>
+            </div>
+          </div>
+          <label title="Block photos already submitted under the same salon patronage">
+            <input type="checkbox" id="opt-avoid-reentry"> Avoid salon circuit re-entry
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <div class="tab-group">
+        <button class="tab-btn active" data-tab="events">Events &amp; Salons <span class="tab-count" id="cnt-events">0</span></button>
+        <button class="tab-btn" data-tab="archive">Photo Archive <span class="tab-count" id="cnt-photos">0</span></button>
+        <button class="tab-btn" data-tab="submissions">Submissions <span class="tab-count" id="cnt-subs">0</span></button>
+        <button class="tab-btn" data-tab="sites">Discovered Sites <span class="tab-count" id="cnt-sites">0</span></button>
+      </div>
+      <div class="controls" id="event-controls">
+        <input type="search" id="search-box" placeholder="Search title, country, section...">
+        <select id="type-filter">
+          <option value="">All types</option>
+          <option value="salon">Salons</option>
+          <option value="competition">Competitions</option>
+          <option value="contest">Contests</option>
+          <option value="award">Awards</option>
+          <option value="exhibition">Exhibitions</option>
+          <option value="grant">Grants</option>
+        </select>
+        <label class="toggle"><input type="checkbox" id="free-only"> Free only</label>
+      </div>
+    </nav>
+
+    <section id="tab-events" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Deadline</th>
+            <th>Event</th>
+            <th>Type</th>
+            <th>Country</th>
+            <th>Fee</th>
+            <th>Prizes / Awards</th>
+            <th>Avg Acceptance</th>
+            <th>Sections</th>
+            <th>Matches</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="events-body"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-archive" class="archive-layout hidden" aria-label="Photo Archive">
+      <aside class="folder-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Profile Folders</strong>
+          <button class="icon-btn icon-pop" title="New Profile Folder" aria-label="New Profile Folder" onclick="createFolderPrompt('')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>
+        </div>
+        <div id="folder-list"></div>
+      </aside>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:12px;flex-wrap:wrap;">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div class="mono" id="active-folder-label">Folder: archive (all)</div>
+            <select id="archive-profile-filter" onchange="renderArchive()" style="font-size:12px;padding:4px 8px;">
+              <option value="">All profiles</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="file" id="upload-input" accept="image/*" multiple style="display:none" onchange="uploadPhotos(this.files)">
+            <button class="btn-tertiary btn-ico" title="Open active folder in File Explorer" onclick="openInExplorer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Open in Explorer</button>
+            <button class="btn-secondary btn-ico" id="btn-retag" title="Re-tag all photos using FreeLLMAPI, Ollama, or local CLIP" onclick="runAction('retag')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>Re-tag AI</button>
+            <button class="btn-primary btn-ico" onclick="document.getElementById('upload-input').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload Photos</button>
+          </div>
+        </div>
+        <div class="bulk-bar" id="bulk-bar">
+          <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="select-all-photos" onchange="toggleSelectAll(this.checked)"> Select visible
+          </label>
+          <span class="mono" id="selected-count">0 selected</span>
+          <select id="bulk-move-target" style="font-size:12px;padding:3px 6px;"></select>
+          <button class="mini-btn btn-ico" title="Move selected photos" onclick="bulkMoveSelected()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Move</button>
+          <button class="icon-btn icon-pop" title="Disable selected photos" aria-label="Disable selected" onclick="bulkSetEnabled(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button>
+          <button class="icon-btn icon-pop" title="Enable selected photos" aria-label="Enable selected" onclick="bulkSetEnabled(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div id="archive-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-submissions" class="table-wrap hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>Submitted</th>
+            <th>Event</th>
+            <th>Photo</th>
+            <th>Category</th>
+            <th>Fee</th>
+            <th>Outcome</th>
+            <th>Ref</th>
+          </tr>
+        </thead>
+        <tbody id="subs-body"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-sites" class="table-wrap hidden">
+      <div id="site-add-bar" style="display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;">
+        <input type="url" id="new-site-url" placeholder="https://example.com/photography-contests" style="flex:1;min-width:260px;">
+        <button class="btn-primary btn-ico" onclick="addSite()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>Add &amp; Scrape Site</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Events Found</th>
+            <th>Last Checked</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="sites-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop">
+    <div class="drawer" id="drawer"></div>
+  </div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full preview">
+  </div>
+  <div class="drawer-backdrop" id="edit-event-backdrop" onclick="if(event.target.id==='edit-event-backdrop')closeEditEventModal()">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;width:min(540px,92vw);margin:8vh auto;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,0.18);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:15px;">Edit Event</strong>
+        <button class="icon-btn icon-close" title="Close" aria-label="Close" onclick="closeEditEventModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;">
+        <label style="grid-column:1/-1;">Title<input id="ee-title" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label>Deadline (YYYY-MM-DD)<input id="ee-deadline" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label>Country<input id="ee-country" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label>Fee Amount<input id="ee-fee-amt" type="number" step="0.01" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label>Currency<input id="ee-fee-cur" placeholder="USD / EUR / INR" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label style="grid-column:1/-1;display:flex;align-items:center;gap:6px;"><input id="ee-free" type="checkbox"> Free entry</label>
+        <label>Prizes / Awards<input id="ee-prizes" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label>Avg Acceptance<input id="ee-acc" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label style="grid-column:1/-1;">Sections (comma-separated)<input id="ee-cats" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+        <label style="grid-column:1/-1;">URL<input id="ee-url" style="width:100%;box-sizing:border-box;margin-top:3px;"></label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn-secondary" onclick="closeEditEventModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveEditEvent()">Save</button>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="job-log-backdrop" onclick="if(event.target.id==='job-log-backdrop')toggleJobLog(false)">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;width:min(640px,92vw);max-height:75vh;display:flex;flex-direction:column;margin:10vh auto;box-shadow:0 20px 50px rgba(0,0,0,0.18);">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);">
+        <strong style="font-size:14px;" id="job-log-title">Live Job Activity</strong>
+        <button class="icon-btn icon-close" title="Close" aria-label="Close" onclick="toggleJobLog(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <pre id="job-log-body" class="mono" style="margin:0;padding:14px 16px;font-size:12px;line-height:1.55;overflow:auto;max-height:58vh;white-space:pre-wrap;color:var(--ink);">No activity yet.</pre>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="trash-lid"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/></g><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`,
+      edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      tag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>`,
+      eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`,
+      folderPlus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`,
+      folderOpen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>`,
+      refresh: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>`,
+      copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+    };
+
+    let STATE = { events: [], photos: [], profiles: [], selections: [], submissions: [], discovered_sites: [], folders: [] };
+    let ACTIVE_FOLDER = "";
+    let SELECTED_PHOTOS = new Set();
+    let DRAGGED_PHOTO_ID = null;
+    let SHOW_ARCHIVED_EVENTS = false;
+
+    let STATIC_MODE = false;
+
+    async function load() {
+      try {
+        const [ovRes, trRes] = await Promise.all([
+          fetch("/api/overview"),
+          fetch("/api/archive/tree")
+        ]);
+        if (!ovRes.ok) throw new Error("Static fallback");
+        STATE = await ovRes.json();
+        const tree = await trRes.json();
+        STATE.folders = tree.folders || [];
+        STATIC_MODE = false;
+      } catch (_) {
+        STATIC_MODE = true;
+        const res = await fetch("./data.json");
+        STATE = await res.json();
+        STATE.folders = [];
+        STATE.photos = [];
+        STATE.selections = [];
+        document.querySelectorAll(".cta-bar, #match-options, .tab-btn[data-tab='archive'], #site-add-bar").forEach(el => el.classList.add("hidden"));
+      }
+      document.getElementById("cnt-events").textContent = STATE.events.length;
+      document.getElementById("cnt-photos").textContent = STATE.photos.length;
+      document.getElementById("cnt-subs").textContent = STATE.submissions.length;
+      document.getElementById("cnt-sites").textContent = (STATE.discovered_sites || []).length;
+      renderProfileControls();
+      renderEvents();
+      renderArchive();
+      renderSubmissions();
+      renderSites();
+    }
+
+    function renderProfileControls() {
+      const profiles = STATE.profiles || [];
+      const checksEl = document.getElementById("match-profile-checks");
+      const prevChecked = new Set(Array.from(checksEl.querySelectorAll("input:checked")).map(i => i.value));
+      checksEl.innerHTML = profiles.length
+        ? profiles.map(p => `<label data-prof="${p.toLowerCase()}"><input type="checkbox" class="match-prof-cb" value="${p}" ${(prevChecked.size === 0 || prevChecked.has(p)) ? "checked" : ""} onchange="updateProfilePickerLabel()"> ${p}</label>`).join("")
+        : '<span class="ev-sub" style="padding:4px;">No profiles yet</span>';
+      updateProfilePickerLabel();
+
+      const sel = document.getElementById("archive-profile-filter");
+      const prevVal = sel.value;
+      sel.innerHTML = '<option value="">All profiles</option>' + profiles.map(p => `<option value="${p}">${p}</option>`).join("");
+      if (profiles.includes(prevVal)) sel.value = prevVal;
+
+      const moveSel = document.getElementById("bulk-move-target");
+      if (moveSel) {
+        moveSel.innerHTML = STATE.folders.filter(f => f.path).map(f => `<option value="${f.path}">archive/${f.path}</option>`).join("");
+      }
+    }
+
+    function toggleProfilePicker(ev) {
+      ev.stopPropagation();
+      document.getElementById("prof-picker-menu").classList.toggle("hidden");
+    }
+
+    function filterProfilePicker() {
+      const q = (document.getElementById("prof-picker-search").value || "").toLowerCase();
+      document.querySelectorAll("#match-profile-checks label").forEach(lbl => {
+        lbl.classList.toggle("hidden", q && !lbl.dataset.prof.includes(q));
+      });
+    }
+
+    function setAllMatchProfiles(checked) {
+      document.querySelectorAll(".match-prof-cb").forEach(cb => { cb.checked = checked; });
+      updateProfilePickerLabel();
+    }
+
+    function updateProfilePickerLabel() {
+      const all = Array.from(document.querySelectorAll(".match-prof-cb"));
+      const checked = all.filter(c => c.checked).map(c => c.value);
+      const lbl = document.getElementById("prof-picker-label");
+      if (!lbl) return;
+      if (all.length === 0) lbl.textContent = "Profiles: None";
+      else if (checked.length === all.length) lbl.textContent = `Profiles: All (${all.length})`;
+      else if (checked.length === 0) lbl.textContent = "Profiles: None";
+      else if (checked.length <= 2) lbl.textContent = `Profiles: ${checked.join(", ")}`;
+      else lbl.textContent = `Profiles: ${checked.length} of ${all.length}`;
+    }
+
+    document.addEventListener("click", () => {
+      const menu = document.getElementById("prof-picker-menu");
+      if (menu) menu.classList.add("hidden");
+    });
+
+    function feeText(ev) {
+      if (ev.is_free) return '<span class="badge free">Free</span>';
+      if (ev.entry_fee_amount != null) return `<span class="mono">${ev.entry_fee_amount} ${ev.entry_fee_currency}</span>`;
+      return '<span class="ev-sub">Check site</span>';
+    }
+
+    function toggleArchivedEvents() {
+      SHOW_ARCHIVED_EVENTS = !SHOW_ARCHIVED_EVENTS;
+      renderEvents();
+    }
+
+    function eventRowHtml(ev, selCount, extraClass = "") {
+      return `
+        <tr class="${extraClass}" onclick="openDrawer(${ev.id})">
+          <td class="mono">${ev.deadline || "TBD"}</td>
+          <td>
+            <div class="ev-title">${ev.title}</div>
+            <div class="ev-sub">${ev.source_name}${ev.patronage ? " · " + ev.patronage : ""}</div>
+          </td>
+          <td><span class="badge ${ev.event_type === 'salon' ? 'salon' : ''}">${ev.event_type}</span></td>
+          <td>${ev.country || "-"}</td>
+          <td>${feeText(ev)}</td>
+          <td>${ev.prizes_awards || "-"}</td>
+          <td class="mono">${ev.acceptance_rate || "-"}</td>
+          <td>${(ev.categories || []).slice(0, 3).join(", ") || "-"}</td>
+          <td class="mono">${selCount[ev.id] || 0}</td>
+          <td onclick="event.stopPropagation()" style="white-space:nowrap;">
+            ${STATIC_MODE ? '' : `<span class="row-actions">
+              <button class="icon-btn icon-pop" title="Refetch event page" aria-label="Refetch event" onclick="refetchEvent(${ev.id})">${ICONS.refresh}</button>
+              <button class="icon-btn icon-edit" title="Edit event" aria-label="Edit event" onclick="openEditEventModal(${ev.id})">${ICONS.edit}</button>
+            </span>`}
+          </td>
+        </tr>
+      `;
+    }
+
+    let EDITING_EVENT_ID = null;
+
+    async function refetchEvent(eventId) {
+      document.getElementById("job-status").textContent = `Refetching event #${eventId}...`;
+      const res = await fetch(`/api/events/${eventId}/refetch`, { method: "POST" });
+      if (res.ok) {
+        document.getElementById("job-status").textContent = `Refetched event #${eventId}`;
+        await load();
+      } else {
+        document.getElementById("job-status").textContent = `Refetch failed (restart photo-ops ui if needed)`;
+      }
+    }
+
+    function openEditEventModal(eventId) {
+      const ev = STATE.events.find(e => e.id === eventId);
+      if (!ev) return;
+      EDITING_EVENT_ID = eventId;
+      document.getElementById("ee-title").value = ev.title || "";
+      document.getElementById("ee-deadline").value = ev.deadline || "";
+      document.getElementById("ee-country").value = ev.country || "";
+      document.getElementById("ee-fee-amt").value = ev.entry_fee_amount != null ? ev.entry_fee_amount : "";
+      document.getElementById("ee-fee-cur").value = ev.entry_fee_currency || "";
+      document.getElementById("ee-free").checked = Boolean(ev.is_free);
+      document.getElementById("ee-prizes").value = ev.prizes_awards || "";
+      document.getElementById("ee-acc").value = ev.acceptance_rate || "";
+      document.getElementById("ee-cats").value = (ev.categories || []).join(", ");
+      document.getElementById("ee-url").value = ev.url || "";
+      document.getElementById("edit-event-backdrop").classList.add("open");
+    }
+
+    function closeEditEventModal() {
+      document.getElementById("edit-event-backdrop").classList.remove("open");
+      EDITING_EVENT_ID = null;
+    }
+
+    async function saveEditEvent() {
+      if (!EDITING_EVENT_ID) return;
+      const amtRaw = document.getElementById("ee-fee-amt").value.trim();
+      const payload = {
+        title: document.getElementById("ee-title").value.trim(),
+        deadline: document.getElementById("ee-deadline").value.trim() || null,
+        country: document.getElementById("ee-country").value.trim(),
+        entry_fee_amount: amtRaw ? Number(amtRaw) : null,
+        entry_fee_currency: document.getElementById("ee-fee-cur").value.trim().toUpperCase(),
+        is_free: document.getElementById("ee-free").checked ? true : (amtRaw ? false : null),
+        prizes_awards: document.getElementById("ee-prizes").value.trim(),
+        acceptance_rate: document.getElementById("ee-acc").value.trim(),
+        categories: document.getElementById("ee-cats").value.split(",").map(s => s.trim()).filter(Boolean),
+        url: document.getElementById("ee-url").value.trim(),
+      };
+      const res = await fetch(`/api/events/${EDITING_EVENT_ID}/edit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        closeEditEventModal();
+        await load();
+      }
+    }
+
+    function renderEvents() {
+      const q = document.getElementById("search-box").value.toLowerCase();
+      const t = document.getElementById("type-filter").value;
+      const freeOnly = document.getElementById("free-only").checked;
+      const body = document.getElementById("events-body");
+      const selCount = {};
+      for (const s of STATE.selections) selCount[s.event_id] = (selCount[s.event_id] || 0) + 1;
+
+      const rows = STATE.events.filter(ev => {
+        if (t && ev.event_type !== t) return false;
+        if (freeOnly && !ev.is_free) return false;
+        if (q) {
+          const hay = `${ev.title} ${ev.country} ${ev.patronage} ${(ev.categories||[]).join(" ")} ${ev.prizes_awards}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const todayISO = new Date().toLocaleDateString("en-CA");
+      const archived = rows.filter(ev => ev.deadline && ev.deadline < todayISO);
+      const upcoming = rows.filter(ev => !ev.deadline || ev.deadline >= todayISO);
+
+      let html = "";
+      if (archived.length > 0) {
+        html += `
+          <tr class="archive-toggle-row" onclick="toggleArchivedEvents()">
+            <td colspan="10">
+              <span class="chev ${SHOW_ARCHIVED_EVENTS ? 'open' : ''}">&#9656;</span>
+              <strong>Past / Archived Deadlines (${archived.length})</strong>
+              <span style="margin-left:8px;font-weight:400;">Click to ${SHOW_ARCHIVED_EVENTS ? 'collapse' : 'expand'}</span>
+            </td>
+          </tr>
+        `;
+        if (SHOW_ARCHIVED_EVENTS) {
+          html += archived.map(ev => eventRowHtml(ev, selCount, "archived-event-row")).join("");
+        }
+      }
+      html += upcoming.map(ev => eventRowHtml(ev, selCount)).join("");
+      body.innerHTML = html || '<tr><td colspan="10" class="ev-sub">No matching events.</td></tr>';
+    }
+
+    function renderArchive() {
+      const flist = document.getElementById("folder-list");
+      flist.innerHTML = STATE.folders.map(f => {
+        const parts = f.path ? f.path.split("/") : [];
+        const depth = Math.max(0, parts.length - 1);
+        const isProfile = parts.length === 1;
+        const label = !f.path ? "archive (all)" : (depth > 0 ? `↳ ${f.name}` : f.name);
+        return `
+        <div class="folder-item ${ACTIVE_FOLDER === f.path ? 'active' : ''}"
+             style="${depth > 0 ? `padding-left:${12 + depth * 14}px;` : ''}"
+             onclick="selectFolder('${f.path}')"
+             ondragover="onFolderDragOver(event)"
+             ondragleave="onFolderDragLeave(event)"
+             ondrop="onFolderDrop(event, '${f.path}')">
+          <span style="display:inline-flex;align-items:center;gap:5px;">
+            <span>${label}</span>
+            ${isProfile ? '<span class="tag-chip">Profile</span>' : ''}
+          </span>
+          ${f.path ? `<span style="display:flex;gap:3px;">
+            ${isProfile ? `<button class="icon-btn icon-pop" title="New subfolder under ${f.name}" aria-label="New subfolder" onclick="event.stopPropagation(); createFolderPrompt('${f.path}')">${ICONS.folderPlus}</button>` : ''}
+            <button class="icon-btn icon-edit" title="Rename folder" aria-label="Rename folder" onclick="event.stopPropagation(); renameFolderPrompt('${f.path}')">${ICONS.edit}</button>
+            <button class="icon-btn icon-trash" title="Delete folder" aria-label="Delete folder" onclick="event.stopPropagation(); deleteFolder('${f.path}')">${ICONS.trash}</button>
+          </span>` : ''}
+        </div>`;
+      }).join("");
+
+      const profFilter = document.getElementById("archive-profile-filter")?.value || "";
+      document.getElementById("active-folder-label").textContent = `Folder: archive/${ACTIVE_FOLDER || '(all)'}`;
+      const visible = STATE.photos.filter(p => {
+        if (ACTIVE_FOLDER && p.rel_folder !== ACTIVE_FOLDER && !(p.rel_folder || "").startsWith(ACTIVE_FOLDER + "/")) return false;
+        if (profFilter && p.profile !== profFilter) return false;
+        return true;
+      });
+      document.getElementById("selected-count").textContent = `${SELECTED_PHOTOS.size} selected`;
+
+      const grid = document.getElementById("archive-grid");
+      grid.innerHTML = visible.map(p => {
+        const isSel = SELECTED_PHOTOS.has(p.id);
+        const isEnabled = p.enabled !== false;
+        return `
+        <div class="photo-card ${isSel ? 'selected-card' : ''} ${!isEnabled ? 'disabled-card' : ''}"
+             draggable="true"
+             ondragstart="onPhotoDragStart(event, ${p.id})">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid var(--border);font-size:11px;">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" ${isSel ? 'checked' : ''} onchange="togglePhotoSelect(${p.id}, this.checked)">
+              <span class="mono" style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${p.filename}">${p.filename}</span>
+            </label>
+            ${!isEnabled ? '<span class="badge">Disabled</span>' : ''}
+          </div>
+          <img src="/api/photo/${p.id}" alt="${p.filename}" loading="lazy" style="cursor:zoom-in;" onclick="openLightbox('/api/photo/${p.id}')">
+          <div class="photo-meta">
+            <span>${p.profile || 'root'} · ${p.width}x${p.height} · ${p.is_monochrome ? "BW" : "Color"}</span>
+            <span>Q ${Number(p.quality_score).toFixed(1)}</span>
+          </div>
+          <div class="tag-row">
+            ${(p.tags || []).slice(0, 6).map(t => `<span class="tag-chip">${t}</span>`).join("")}
+            <button class="icon-btn icon-pop" title="Edit tags" aria-label="Edit tags" onclick="editTags(${p.id})">${ICONS.tag}</button>
+            <button class="icon-btn icon-edit" title="Rename file" aria-label="Rename file" onclick="renamePhotoPrompt(${p.id})">${ICONS.edit}</button>
+            <button class="icon-btn icon-pop" title="Show in File Explorer" aria-label="Show in File Explorer" onclick="openPhotoInExplorer(${p.id})">${ICONS.folderOpen}</button>
+            <button class="icon-btn icon-pop" title="${isEnabled ? 'Disable photo (skip in matching)' : 'Enable photo'}" aria-label="${isEnabled ? 'Disable' : 'Enable'}" onclick="togglePhotoEnabled(${p.id}, ${!isEnabled})">${isEnabled ? ICONS.eyeOff : ICONS.eye}</button>
+            <button class="icon-btn icon-trash" title="Delete photo" aria-label="Delete photo" onclick="deletePhoto(${p.id})">${ICONS.trash}</button>
+          </div>
+        </div>`;
+      }).join("") || '<p class="ev-sub">No photos in this folder yet. Click "+ Upload Photos to Folder" or run Index Archive.</p>';
+    }
+
+    function onPhotoDragStart(ev, photoId) {
+      DRAGGED_PHOTO_ID = photoId;
+      ev.dataTransfer.setData("text/plain", String(photoId));
+    }
+    function onFolderDragOver(ev) {
+      ev.preventDefault();
+      ev.currentTarget.classList.add("drag-over");
+    }
+    function onFolderDragLeave(ev) {
+      ev.currentTarget.classList.remove("drag-over");
+    }
+    async function onFolderDrop(ev, targetFolder) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove("drag-over");
+      const pid = DRAGGED_PHOTO_ID || Number(ev.dataTransfer.getData("text/plain"));
+      if (!pid) return;
+      const ids = SELECTED_PHOTOS.has(pid) ? Array.from(SELECTED_PHOTOS) : [pid];
+      await movePhotosTo(ids, targetFolder);
+    }
+
+    function togglePhotoSelect(photoId, checked) {
+      if (checked) SELECTED_PHOTOS.add(photoId);
+      else SELECTED_PHOTOS.delete(photoId);
+      renderArchive();
+    }
+    function toggleSelectAll(checked) {
+      const profFilter = document.getElementById("archive-profile-filter")?.value || "";
+      const visible = STATE.photos.filter(p => {
+        if (ACTIVE_FOLDER && p.rel_folder !== ACTIVE_FOLDER && !(p.rel_folder || "").startsWith(ACTIVE_FOLDER + "/")) return false;
+        if (profFilter && p.profile !== profFilter) return false;
+        return true;
+      });
+      visible.forEach(p => {
+        if (checked) SELECTED_PHOTOS.add(p.id);
+        else SELECTED_PHOTOS.delete(p.id);
+      });
+      renderArchive();
+    }
+
+    async function movePhotosTo(photoIds, targetFolder) {
+      if (!photoIds.length) return;
+      await fetch("/api/archive/move", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_ids: photoIds, target_folder: targetFolder })
+      });
+      SELECTED_PHOTOS.clear();
+      await load();
+    }
+    async function bulkMoveSelected() {
+      const target = document.getElementById("bulk-move-target").value;
+      if (!target || !SELECTED_PHOTOS.size) return;
+      await movePhotosTo(Array.from(SELECTED_PHOTOS), target);
+    }
+    async function bulkSetEnabled(enabled) {
+      if (!SELECTED_PHOTOS.size) return;
+      await fetch("/api/archive/enable", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_ids: Array.from(SELECTED_PHOTOS), enabled })
+      });
+      await load();
+    }
+    async function togglePhotoEnabled(photoId, enabled) {
+      await fetch("/api/archive/enable", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_ids: [photoId], enabled })
+      });
+      await load();
+    }
+    async function renameFolderPrompt(path) {
+      const curr = path.split("/").pop();
+      const newName = prompt(`Rename folder "${path}" to:`, curr);
+      if (!newName || newName === curr) return;
+      const res = await fetch("/api/archive/folders/rename", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path, new_name: newName })
+      });
+      if (res.ok) {
+        const d = await res.json();
+        if (ACTIVE_FOLDER === path) ACTIVE_FOLDER = d.path;
+      }
+      await load();
+    }
+    async function renamePhotoPrompt(photoId) {
+      const p = STATE.photos.find(x => x.id === photoId);
+      const newName = prompt("Rename photo file:", p ? p.filename : "");
+      if (!newName || (p && newName === p.filename)) return;
+      await fetch("/api/archive/files/rename", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_id: photoId, new_name: newName })
+      });
+      await load();
+    }
+
+    function selectFolder(path) {
+      ACTIVE_FOLDER = path;
+      renderArchive();
+    }
+
+    async function createFolderPrompt(parentPath = "") {
+      const promptMsg = parentPath
+        ? `New subfolder name inside "${parentPath}" (e.g. street, varanasi):`
+        : "New Profile name (e.g. BaWra11) or path (e.g. Sunita/street):";
+      const raw = prompt(promptMsg);
+      if (!raw) return;
+      const cleanRaw = raw.replace(/^\/+|\/+$/g, "");
+      const path = parentPath ? `${parentPath}/${cleanRaw}` : cleanRaw;
+      const tagsRaw = prompt("Folder tags (comma-separated, optional):", path.split("/").pop());
+      const tags = (tagsRaw || "").split(",").map(s => s.trim()).filter(Boolean);
+      await fetch("/api/archive/folders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path, tags })
+      });
+      ACTIVE_FOLDER = path;
+      await load();
+    }
+
+    async function deleteFolder(path) {
+      if (!confirm(`Delete folder "archive/${path}" and all files inside it from your local drive?`)) return;
+      await fetch("/api/archive/folders", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path })
+      });
+      if (ACTIVE_FOLDER === path) ACTIVE_FOLDER = "";
+      await load();
+    }
+
+    async function deletePhoto(id) {
+      if (!confirm("Delete this photo from your local drive and database?")) return;
+      await fetch(`/api/archive/files/${id}`, { method: "DELETE" });
+      await load();
+    }
+
+    async function editTags(id) {
+      const p = STATE.photos.find(x => x.id === id);
+      const current = (p && p.tags ? p.tags : []).join(", ");
+      const updated = prompt("Edit comma-separated tags:", current);
+      if (updated === null) return;
+      const tags = updated.split(",").map(s => s.trim()).filter(Boolean);
+      await fetch("/api/archive/tags", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_id: id, tags })
+      });
+      await load();
+    }
+
+    async function openInExplorer() {
+      const res = await fetch("/api/archive/open-explorer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ folder: ACTIVE_FOLDER })
+      });
+      if (!res.ok) {
+        document.getElementById("job-status").textContent = "Restart photo-ops ui to enable Explorer action";
+      }
+    }
+
+    async function openPhotoInExplorer(photoId) {
+      const res = await fetch("/api/archive/open-explorer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ photo_id: photoId })
+      });
+      if (!res.ok) {
+        document.getElementById("job-status").textContent = "Restart photo-ops ui to enable Explorer action";
+      }
+    }
+
+    async function uploadPhotos(fileList) {
+      const target = ACTIVE_FOLDER || "Sunita";
+      for (const file of fileList) {
+        const b64 = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+        await fetch("/api/archive/files", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ folder: target, filename: file.name, data_base64: b64 })
+        });
+      }
+      await load();
+    }
+
+    function renderSubmissions() {
+      const body = document.getElementById("subs-body");
+      body.innerHTML = STATE.submissions.map(s => `
+        <tr>
+          <td class="mono">${s.submitted_at}</td>
+          <td>${s.event_title}</td>
+          <td class="mono">${s.photo_filename}</td>
+          <td>${s.category}</td>
+          <td class="mono">${s.fee_paid}</td>
+          <td><span class="badge">${s.outcome}</span></td>
+          <td class="mono">${s.confirmation_ref || "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderSites() {
+      const body = document.getElementById("sites-body");
+      if (!body) return;
+      body.innerHTML = (STATE.discovered_sites || []).map(s => `
+        <tr>
+          <td class="mono"><a href="${s.url}" target="_blank" rel="noopener">${s.domain}</a></td>
+          <td>${s.title || "-"}</td>
+          <td><span class="badge ${s.status === 'active' || s.status === 'built-in' ? 'free' : ''}">${s.status}</span></td>
+          <td class="mono">${s.events_found}</td>
+          <td class="mono">${s.last_checked_at || s.discovered_at}</td>
+          <td><button class="icon-btn icon-trash" title="Remove site" aria-label="Remove site" onclick="deleteSite(${s.id})">${ICONS.trash}</button></td>
+        </tr>
+      `).join("") || '<tr><td colspan="6" class="ev-sub">No discovered sites yet.</td></tr>';
+    }
+
+    async function addSite() {
+      const inp = document.getElementById("new-site-url");
+      const url = (inp.value || "").trim();
+      if (!url) return;
+      document.getElementById("job-status").textContent = `Checking ${url}...`;
+      const res = await fetch("/api/sites", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+      if (res.ok) {
+        const d = await res.json();
+        inp.value = "";
+        document.getElementById("job-status").textContent = `Added ${d.domain} (${d.events_found} events)`;
+      } else {
+        document.getElementById("job-status").textContent = "Failed to add site";
+      }
+      await load();
+    }
+
+    async function deleteSite(id) {
+      if (!confirm("Remove this site from Discovered Sites?")) return;
+      await fetch(`/api/sites/${id}`, { method: "DELETE" });
+      await load();
+    }
+
+    function openDrawer(eventId, profileFilter = "") {
+      const ev = STATE.events.find(e => e.id === eventId);
+      if (!ev) return;
+      const allCands = STATE.selections.filter(s => s.event_id === eventId);
+      const cands = profileFilter ? allCands.filter(c => c.profile === profileFilter) : allCands;
+      const profOpts = (STATE.profiles || []).map(p => `<option value="${p}" ${profileFilter === p ? 'selected' : ''}>${p}</option>`).join("");
+      const drawer = document.getElementById("drawer");
+      drawer.innerHTML = `
+        <button class="icon-btn icon-close drawer-close" title="Close" aria-label="Close" onclick="closeDrawer()" style="width:30px;height:30px;">${ICONS.close}</button>
+        <div class="mono" style="color:var(--ink-muted); margin-bottom:6px;">${ev.event_type.toUpperCase()} · ${ev.deadline || "TBD"}</div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-right:36px;">
+          <h2 style="margin:0;user-select:text;caret-color:auto;">${ev.title}</h2>
+          <button class="btn-tertiary btn-ico" title="Copy event name" aria-label="Copy event name" onclick="copyEventTitle(this, ${ev.id})" style="flex-shrink:0;padding:5px 8px;">${ICONS.copy}Copy</button>
+        </div>
+        <p class="ev-sub" style="margin-bottom:16px;">
+          Country: <strong>${ev.country || "-"}</strong> ·
+          Acceptance: <strong>${ev.acceptance_rate || "-"}</strong> ·
+          Prizes: <strong>${ev.prizes_awards || "-"}</strong>
+        </p>
+        <p><a class="btn-primary" href="${ev.url}" target="_blank" rel="noopener" title="Opens in a new tab" aria-label="Open Official Page (opens in a new tab)" style="display:inline-flex;align-items:center;gap:6px;">Open Official Page <span aria-hidden="true">&#8599;</span></a></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:8px;flex-wrap:wrap;">
+          <h3 style="font-size:14px;">Matched Archive Candidates (${cands.length})</h3>
+          <select onchange="openDrawer(${eventId}, this.value)" style="font-size:12px;padding:3px 6px;">
+            <option value="">All profiles</option>
+            ${profOpts}
+          </select>
+        </div>
+        ${cands.map(c => `
+          <div class="cand-row">
+            <img src="/api/photo/${c.photo_id}" alt="${c.filename}" onclick="openLightbox('/api/photo/${c.photo_id}')">
+            <div style="flex:1;">
+              <div class="mono" style="font-weight:600;">#${c.rank} · ${c.category} · Score ${c.match_score}${c.profile ? ' · ' + c.profile : ''}</div>
+              <div class="ev-sub">${c.rationale}</div>
+            </div>
+            <button class="btn-primary btn-ico" onclick="recordSub(${ev.id}, ${c.photo_id}, '${c.category.replace(/'/g, "")}')">${ICONS.check}Mark Submitted</button>
+          </div>
+        `).join("") || '<p class="ev-sub">No candidates matched yet.</p>'}
+      `;
+      document.getElementById("drawer-backdrop").classList.add("open");
+    }
+
+    async function copyEventTitle(btn, eventId) {
+      const ev = STATE.events.find(e => e.id === eventId);
+      if (!ev) return;
+      try {
+        await navigator.clipboard.writeText(ev.title);
+        const prev = btn.innerHTML;
+        btn.innerHTML = `${ICONS.check}Copied`;
+        setTimeout(() => { btn.innerHTML = prev; }, 1200);
+      } catch (_) {}
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawer-backdrop").classList.remove("open");
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeDrawer();
+      }
+    });
+
+    async function recordSub(eventId, photoId, category) {
+      await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event_id: eventId, photo_id: photoId, category, outcome: "pending" })
+      });
+      await load();
+      openDrawer(eventId);
+    }
+
+    const TAB_CTA_LAYOUT = {
+      events: {
+        "btn-match": { role: "secondary", order: 2 },
+        "btn-scrape": { role: "primary", order: 10 },
+      },
+      archive: {
+        "btn-match": { role: "secondary", order: 2 },
+        "btn-index": { role: "primary", order: 10 },
+      },
+      submissions: {
+        "btn-index": { role: "secondary", order: 2 },
+        "btn-match": { role: "secondary", order: 3 },
+        "btn-scrape": { role: "primary", order: 10 },
+      },
+      sites: {
+        "btn-match": { role: "tertiary", order: 2 },
+        "btn-scrape": { role: "secondary", order: 3 },
+        "btn-discover": { role: "primary", order: 10 },
+      },
+    };
+
+    function updateCtaBar(tab) {
+      const layout = TAB_CTA_LAYOUT[tab] || TAB_CTA_LAYOUT.events;
+      ["btn-scrape", "btn-discover", "btn-index", "btn-match"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const spec = layout[id];
+        el.classList.remove("btn-primary", "btn-secondary", "btn-tertiary", "hidden");
+        if (!spec) {
+          el.classList.add("hidden");
+        } else {
+          el.classList.add(`btn-${spec.role}`);
+          el.style.order = String(spec.order);
+        }
+      });
+      const matchOpts = document.getElementById("match-options");
+      if (matchOpts) {
+        matchOpts.classList.toggle("hidden", !layout["btn-match"]);
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["events", "archive", "submissions", "sites"].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        document.getElementById("event-controls").classList.toggle("hidden", tab !== "events");
+        updateCtaBar(tab);
+      });
+    });
+    document.getElementById("search-box").addEventListener("input", renderEvents);
+    document.getElementById("type-filter").addEventListener("change", renderEvents);
+    document.getElementById("free-only").addEventListener("change", renderEvents);
+    document.getElementById("drawer-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "drawer-backdrop") closeDrawer();
+    });
+
+    let activePoll = null;
+
+    function toggleJobLog(open) {
+      document.getElementById("job-log-backdrop").classList.toggle("open", open);
+    }
+
+    function updateJobStatusUI(st) {
+      document.getElementById("job-status").textContent = st.message || "Ready";
+      const titleEl = document.getElementById("job-log-title");
+      if (titleEl) {
+        titleEl.textContent = st.running ? `Running: ${st.action}...` : `Last Job: ${st.action || "Idle"}`;
+      }
+      const logEl = document.getElementById("job-log-body");
+      if (logEl) {
+        const lines = st.logs || [];
+        logEl.textContent = lines.length ? lines.join("\n") : (st.message || "No activity yet.");
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+    }
+
+    function startPolling() {
+      if (activePoll) return;
+      const btns = ["btn-scrape", "btn-discover", "btn-index", "btn-retag", "btn-match"].map(id => document.getElementById(id)).filter(Boolean);
+      btns.forEach(b => b.disabled = true);
+      activePoll = setInterval(async () => {
+        const st = await (await fetch("/api/actions/status")).json();
+        updateJobStatusUI(st);
+        if (!st.running) {
+          clearInterval(activePoll);
+          activePoll = null;
+          btns.forEach(b => b.disabled = false);
+          await load();
+        }
+      }, 1200);
+    }
+
+    async function runAction(action, payload = null) {
+      const statusEl = document.getElementById("job-status");
+      statusEl.textContent = `Running ${action}...`;
+      const opts = { method: "POST" };
+      if (payload) {
+        opts.headers = { "Content-Type": "application/json" };
+        opts.body = JSON.stringify(payload);
+      }
+      const res = await fetch(`/api/actions/${action}`, opts);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        statusEl.textContent = err.message || "Busy";
+      }
+      startPolling();
+    }
+
+    function runMatch() {
+      const profiles = Array.from(document.querySelectorAll(".match-prof-cb:checked")).map(i => i.value);
+      const avoidReentry = document.getElementById("opt-avoid-reentry").checked;
+      runAction("match", { profiles, avoid_circuit_reentry: avoidReentry });
+    }
+
+    async function init() {
+      updateCtaBar("events");
+      await load();
+      if (!STATIC_MODE) {
+        const st = await (await fetch("/api/actions/status")).json();
+        updateJobStatusUI(st);
+        if (st.running) startPolling();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
