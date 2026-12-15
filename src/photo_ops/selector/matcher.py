@@ -56,8 +56,14 @@ def select_for_event(
         submitted_ids |= repo.get_submitted_photo_ids_for_patronage(event.patronage)
     profile_filter = {p.strip() for p in (profiles or []) if p.strip()}
     categories = event.categories or ["Open"]
+    # Process specific themed categories before generic Open categories so specialized photos aren't consumed by Open
+    ordered_cats = sorted(
+        categories,
+        key=lambda c: (1 if c.lower().startswith("open") else 0, c.lower()),
+    )
     min_px = event.image_specs.min_long_edge_px or 0
     event_mono_only = event.image_specs.monochrome_only
+    used_in_event: set[int] = set()
 
     all_selections: list[SelectionRecord] = []
     bundle_data: dict[str, object] = {
@@ -84,11 +90,11 @@ def select_for_event(
         "",
     ]
 
-    for cat in categories:
+    for cat in ordered_cats:
         mono_req = event_mono_only or _is_mono_category(cat)
         candidates: list[tuple[float, str, PhotoRecord]] = []
         for p in photos:
-            if p.id is None or not p.enabled or p.id in submitted_ids:
+            if p.id is None or not p.enabled or p.id in submitted_ids or p.id in used_in_event:
                 continue
             if profile_filter and p.profile not in profile_filter:
                 continue
@@ -100,15 +106,20 @@ def select_for_event(
             candidates.append((score, rationale, p))
 
         candidates.sort(key=lambda item: item[0], reverse=True)
-        # Ensure each active profile gets up to max_per_category candidates per category
+        # Ensure each active profile gets fair representation without repeating a photo across sections
+        active_profiles = {item[2].profile or "" for item in candidates}
+        per_prof_cap = max(2, max_per_category // max(1, len(active_profiles))) if len(active_profiles) > 1 else max_per_category
         by_prof: dict[str, list[tuple[float, str, PhotoRecord]]] = {}
         for item in candidates:
             prof = item[2].profile or ""
             bucket = by_prof.setdefault(prof, [])
-            if len(bucket) < max_per_category:
+            if len(bucket) < per_prof_cap:
                 bucket.append(item)
         top = [item for bucket in by_prof.values() for item in bucket]
         top.sort(key=lambda item: item[0], reverse=True)
+        for _, _, chosen in top:
+            if chosen.id is not None:
+                used_in_event.add(int(chosen.id))
 
         brief_lines.append(f"## Category: {cat}")
         brief_lines.append("")
