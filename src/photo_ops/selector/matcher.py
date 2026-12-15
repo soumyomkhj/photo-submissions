@@ -100,7 +100,15 @@ def select_for_event(
             candidates.append((score, rationale, p))
 
         candidates.sort(key=lambda item: item[0], reverse=True)
-        top = candidates[:max_per_category]
+        # Ensure each active profile gets up to max_per_category candidates per category
+        by_prof: dict[str, list[tuple[float, str, PhotoRecord]]] = {}
+        for item in candidates:
+            prof = item[2].profile or ""
+            bucket = by_prof.setdefault(prof, [])
+            if len(bucket) < max_per_category:
+                bucket.append(item)
+        top = [item for bucket in by_prof.values() for item in bucket]
+        top.sort(key=lambda item: item[0], reverse=True)
 
         brief_lines.append(f"## Category: {cat}")
         brief_lines.append("")
