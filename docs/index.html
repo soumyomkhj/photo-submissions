@@ -870,6 +870,17 @@
       if (menu) menu.classList.add("hidden");
     });
 
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function formatDate(iso, fallback = "TBD") {
+      if (!iso) return fallback;
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return String(iso);
+      const yy = m[1].slice(2);
+      const mon = MONTHS_SHORT[Number(m[2]) - 1] || m[2];
+      return `${m[3]}-${mon}-${yy}`;
+    }
+
     function feeText(ev) {
       if (ev.is_free) return '<span class="badge free">Free</span>';
       if (ev.entry_fee_amount != null) return `<span class="mono">${ev.entry_fee_amount} ${ev.entry_fee_currency}</span>`;
@@ -884,7 +895,7 @@
     function eventRowHtml(ev, selCount, extraClass = "") {
       return `
         <tr class="${extraClass}" onclick="openDrawer(${ev.id})">
-          <td class="mono">${ev.deadline || "TBD"}</td>
+          <td class="mono" style="white-space:nowrap;">${formatDate(ev.deadline, "TBD")}</td>
           <td>
             <div class="ev-title">${ev.title}</div>
             <div class="ev-sub">${ev.source_name}${ev.patronage ? " · " + ev.patronage : ""}</div>
@@ -1290,7 +1301,7 @@
       const body = document.getElementById("subs-body");
       body.innerHTML = STATE.submissions.map(s => `
         <tr>
-          <td class="mono">${s.submitted_at}</td>
+          <td class="mono" style="white-space:nowrap;">${formatDate(s.submitted_at, "-")}</td>
           <td>${s.event_title}</td>
           <td class="mono">${s.photo_filename}</td>
           <td>${s.category}</td>
@@ -1310,7 +1321,7 @@
           <td>${s.title || "-"}</td>
           <td><span class="badge ${s.status === 'active' || s.status === 'built-in' ? 'free' : ''}">${s.status}</span></td>
           <td class="mono">${s.events_found}</td>
-          <td class="mono">${s.last_checked_at || s.discovered_at}</td>
+          <td class="mono" style="white-space:nowrap;">${formatDate(s.last_checked_at || s.discovered_at, "-")}</td>
           <td><button class="icon-btn icon-trash" title="Remove site" aria-label="Remove site" onclick="deleteSite(${s.id})">${ICONS.trash}</button></td>
         </tr>
       `).join("") || '<tr><td colspan="6" class="ev-sub">No discovered sites yet.</td></tr>';
@@ -1351,7 +1362,7 @@
       const drawer = document.getElementById("drawer");
       drawer.innerHTML = `
         <button class="icon-btn icon-close drawer-close" title="Close" aria-label="Close" onclick="closeDrawer()" style="width:30px;height:30px;">${ICONS.close}</button>
-        <div class="mono" style="color:var(--ink-muted); margin-bottom:6px;">${ev.event_type.toUpperCase()} · ${ev.deadline || "TBD"}</div>
+        <div class="mono" style="color:var(--ink-muted); margin-bottom:6px;">${ev.event_type.toUpperCase()} · ${formatDate(ev.deadline, "TBD")}</div>
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-right:36px;">
           <h2 style="margin:0;user-select:text;caret-color:auto;">${ev.title}</h2>
           <button class="btn-tertiary btn-ico" title="Copy event name" aria-label="Copy event name" onclick="copyEventTitle(this, ${ev.id})" style="flex-shrink:0;padding:5px 8px;">${ICONS.copy}Copy</button>
