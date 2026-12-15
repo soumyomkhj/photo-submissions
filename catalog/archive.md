@@ -1,18 +1,16 @@
 # Indexed Photo Archive
 
-Total indexed photos: **218**
+Total indexed photos: **215**
 
 | ID | Filename | Dimensions | Mode | Genre | Tags | Quality |
 | --- | --- | --- | --- | --- | --- | --- |
-| 21 | 1d3efb8d-4369-4550-9163-dc4ebdf06aa4.jpg | 1920x1200 (landscape) | BW | portrait | portrait, people, landscape, water, street, documentary | 8.0 |
+| 21 | 1d3efb8d-4369-4550-9163-dc4ebdf06aa4.jpg | 1920x1200 (landscape) | BW | portrait | portrait, people, landscape, water, monochrome, black-and-white | 8.0 |
 | 22 | 39738f42-ae37-4947-b725-7ca67819c9e0.jpg | 2048x1277 (landscape) | Color | portrait | portrait, people, pets, animals, landscape, water | 7.0 |
 | 23 | 3d5a431a-6340-450e-ba32-b1aebc801155.jpg | 1920x1311 (landscape) | Color | portrait | portrait, people, nature, landscape, water, surreal | 7.0 |
-| 24 | 4deb3346-b218-4325-b4e1-7d0387c250ae.jpg | 1920x1276 (landscape) | Color | portrait | portrait, people, cultural, architecture, color, colors | 7.0 |
-| 25 | 53684f4a-ab7f-4a5e-9f07-222c1aca6b26.jpg | 1471x977 (landscape) | Color | portrait | portrait, people, landscape, water, surreal, dreamy | 7.0 |
+| 24 | 4deb3346-b218-4325-b4e1-7d0387c250ae.jpg | 1920x1276 (landscape) | Color | portrait | portrait, people, architecture, color, colors, warm-tones | 7.0 |
 | 26 | 7775ba18-dc59-4319-be6d-480f9b0c9e59.jpg | 1209x804 (landscape) | Color | portrait | portrait, people, street, documentary, architecture, color | 7.0 |
 | 27 | 9802667c-b409-4403-b4f8-8cc9a7735933.jpg | 2048x1188 (landscape) | Color | landscape | landscape, water, architecture, color, colors, cool-tones | 7.0 |
 | 28 | af0f29b2-bd9a-4b2b-8d71-856f80d08121.jpg | 3600x2266 (landscape) | BW | portrait | portrait, people, nature, surreal, dreamy, atmospheric | 7.3 |
-| 29 | aff77de5-0198-4e53-9029-e5bd7433aed9.jpg | 1675x1080 (landscape) | Color | fine-art | color, warm-tones | 7.0 |
 | 30 | bc683e7b-6ba1-47f7-baab-1f6a06c085f9.jpg | 1920x1127 (landscape) | BW | portrait | portrait, people, monochrome, black-and-white | 7.0 |
 | 31 | c20284fa-a107-454d-a333-87574720c482.jpg | 2048x1367 (landscape) | Color | landscape | landscape, water, color | 7.0 |
 | 32 | c3bb4fbb-51a1-44fb-947b-fbfc3fb7f6b5.jpg | 1920x1275 (landscape) | BW | portrait | portrait, people, landscape, water, monochrome, black-and-white | 7.0 |
@@ -106,12 +104,12 @@ Total indexed photos: **218**
 | 125 | img (1).jpg | 1317x838 (landscape) | Color | portrait | portrait, people, cultural, landscape, water, architecture | 7.0 |
 | 126 | img (2).jpg | 1499x1001 (landscape) | Color | portrait | portrait, people, landscape, water, color | 7.0 |
 | 127 | img (3).jpg | 1357x828 (landscape) | Color | portrait | portrait, people, cultural, street, documentary, architecture | 7.0 |
-| 128 | img (4).jpg | 1504x1004 (landscape) | Color | fine-art | color | 7.0 |
+| 128 | img (4).jpg | 1504x1004 (landscape) | Color | portrait | portrait, people, cultural, color | 7.0 |
 | 129 | img (5).jpg | 863x552 (landscape) | Color | nature | nature, surreal, dreamy, atmospheric, color, fine-art | 7.0 |
 | 130 | img (6).jpg | 1167x778 (landscape) | Color | portrait | portrait, people, cultural, festival, travel, color | 7.0 |
 | 131 | img (7).jpg | 1824x1368 (landscape) | Color | landscape | landscape, water, color | 7.0 |
 | 132 | img (8).jpg | 1368x912 (landscape) | Color | portrait | portrait, people, nature, landscape, water, architecture | 7.0 |
-| 133 | Jhargram 1.jpg | 1576x1046 (landscape) | Color | fine-art | color | 7.0 |
+| 133 | Jhargram 1.jpg | 1576x1046 (landscape) | Color | landscape | nature, landscape, water, architecture, color | 7.0 |
 | 134 | Jhargram 2.jpg | 1522x1011 (landscape) | Color | landscape | nature, landscape, water, architecture, color, colors | 7.0 |
 | 135 | Jhargram 3.jpg | 1734x1152 (landscape) | Color | portrait | portrait, people, architecture, color, colors, cool-tones | 7.0 |
 | 136 | Kolkata 3.jpg | 4259x2777 (landscape) | Color | portrait | portrait, people, landscape, water, silhouette, low-key | 7.0 |
@@ -123,7 +121,7 @@ Total indexed photos: **218**
 | 142 | Varanasi 1.jpg | 2230x1487 (landscape) | Color | portrait | portrait, people, landscape, water, color, colors | 7.0 |
 | 143 | Varanasi 2.jpg | 2798x1626 (landscape) | Color | landscape | landscape, water, architecture, color | 7.0 |
 | 144 | Varanasi 3.jpg | 2471x1647 (landscape) | Color | portrait | portrait, people, landscape, water, color, warm-tones | 7.0 |
-| 145 | Varanasi 4.jpg | 2345x1563 (landscape) | Color | portrait | portrait, people, wildlife, nature, architecture, color | 7.0 |
+| 145 | Varanasi 4.jpg | 2345x1563 (landscape) | Color | portrait | portrait, people, wildlife, nature, color, warm-tones | 7.0 |
 | 146 | 397fdffc-928d-40c3-bc2e-7c6902a7fcd2.jpg | 2048x1360 (landscape) | Color | pets | pets, animals, landscape, water, color | 7.0 |
 | 147 | 3fa67d5d-29ab-45f6-9965-df4596c690c2.jpg | 1920x1277 (landscape) | Color | street | street, documentary, architecture, color, colors, warm-tones | 7.3 |
 | 148 | 819331f8-fb46-411c-aca9-5d2e297ea23c.jpg | 3600x2403 (landscape) | Color | portrait | portrait, people, cultural, landscape, water, color | 7.0 |
@@ -172,7 +170,6 @@ Total indexed photos: **218**
 | 191 | DSC_1512.jpg | 4928x3264 (landscape) | Color | portrait | portrait, people, landscape, water, color | 7.3 |
 | 192 | DSC_2083.jpg | 1920x1282 (landscape) | Color | portrait | portrait, people, landscape, water, color, colors | 7.0 |
 | 193 | DSC_2146.jpg | 2400x1602 (landscape) | Color | portrait | portrait, people, landscape, sky, nature, water | 7.4 |
-| 194 | DSC_2685.jpg | 2400x1555 (landscape) | Color | portrait | portrait, people, landscape, water, color, cool-tones | 7.0 |
 | 195 | DSC_2860.jpg | 2400x1602 (landscape) | Color | portrait | portrait, people, cultural, nature, architecture, color | 7.0 |
 | 196 | DSC_2882.jpg | 2400x1554 (landscape) | Color | portrait | portrait, people, landscape, water, street, documentary | 7.0 |
 | 197 | DSC_3078.jpg | 2400x1602 (landscape) | Color | portrait | portrait, people, landscape, water, architecture, color | 7.0 |
