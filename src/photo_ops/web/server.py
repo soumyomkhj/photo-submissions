@@ -367,6 +367,31 @@ def serve_ui(cfg: AppConfig, host: str = "127.0.0.1", port: int = 8765, open_bro
                 self._send_json({"ok": True, "filename": filename}, status=201)
                 return
 
+            if parsed.path.startswith("/api/archive/retag/"):
+                try:
+                    photo_id = int(parsed.path.split("/")[-1])
+                except ValueError:
+                    self._send_json({"ok": False, "message": "Invalid photo id"}, status=400)
+                    return
+                repo = PhotoOpsRepo(cfg.db_file)
+                try:
+                    vres = tag_untagged_photos(
+                        repo=repo,
+                        api_key=cfg.gemini_api_key if cfg.selection.prefer_vision_llm else None,
+                        model=cfg.selection.gemini_model,
+                        freellmapi_base_url=cfg.freellmapi_base_url,
+                        freellmapi_api_key=cfg.freellmapi_api_key,
+                        freellmapi_model=cfg.selection.freellmapi_model,
+                        force_retag=True,
+                        photo_ids=[photo_id],
+                    )
+                    export_catalog(repo, cfg.catalog_path)
+                    updated = repo.get_photo(photo_id)
+                finally:
+                    repo.close()
+                self._send_json({"ok": True, "mode": vres.get("mode", "local"), "photo": updated.model_dump(mode="json") if updated else None})
+                return
+
             if parsed.path == "/api/archive/tags":
                 length = int(self.headers.get("Content-Length", "0"))
                 data = json.loads(self.rfile.read(length).decode("utf-8"))
